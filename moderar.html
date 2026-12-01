@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Draft Helper · Revisar nota</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="estilo.css">
+<!--
+  Moderar una nota de la comunidad desde el enlace "Revisar" de los avisos de Discord: moderar.html?n=<nota>&t=<firma>.
+  La firma la pone la base de datos (comunidad/supabase.sql, moderar_por_enlace) y sirve solo para esa nota, mientras
+  siga por revisar y sin cambios. La dirección y la clave pública de Supabase salen de datos/comunidad.json
+  (herramientas/preparar_sitio.py). Nada se hace al abrir la página: solo al tocar un botón.
+-->
+<style>
+.revisar{max-width:540px;margin:0 auto;padding:26px 18px 44px}
+.revisar h1{font:400 30px/1.1 Marcellus,Georgia,serif;margin:0 0 4px}
+.revisar .sub{color:var(--mut);font-size:14px;margin:0 0 18px}
+.caja{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px}
+.matchup{display:flex;align-items:center;gap:10px}
+.matchup img{width:48px;height:48px;border-radius:10px;border:1px solid var(--line);flex:none}
+.matchup .vs{color:var(--tenue);font-size:12px}
+.matchup b{display:block;font:400 19px/1.2 Marcellus,Georgia,serif}
+.matchup small{color:var(--mut);font-size:13px}
+.texto{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.5;margin:14px 0 0;color:var(--ink)}
+.chip{display:inline-block;font:600 12px Inter,sans-serif;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut);margin-top:12px}
+.chip.riv{color:var(--riv);border-color:var(--riv)}
+.chip.ok{color:var(--acc);border-color:var(--acc)}
+.acciones{display:grid;gap:10px;margin-top:18px}
+.acciones button{font:600 16px Inter,sans-serif;border-radius:10px;padding:13px;cursor:pointer;border:1px solid var(--line);background:var(--pan2);color:var(--ink)}
+.acciones .si{background:var(--acc);border-color:var(--acc);color:#04211d}
+.acciones .no{border-color:var(--riv);color:var(--riv);background:none}
+.acciones .bloq{background:none;color:var(--mut);font-size:14px;padding:10px}
+.acciones .bloq.confirmar{color:var(--riv);border-color:var(--riv)}
+.acciones button:disabled{opacity:.6;cursor:default}
+.acciones textarea{width:100%;min-height:76px;background:var(--pan2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:15px/1.4 Inter,sans-serif;resize:vertical}
+.resultado{font:600 16px Inter,sans-serif;margin:16px 0 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid var(--acc);color:var(--acc)}
+.resultado.mal{background:color-mix(in srgb,var(--riv) 10%,transparent);border-color:var(--riv);color:var(--riv)}
+.aviso{color:var(--mut);font-size:15px;margin:0}
+.pie{color:var(--tenue);font-size:12.5px;margin-top:14px}
+</style>
+</head>
+<body>
+<header><div class="contenedor"><a class="marca" href="index.html"><img src="img/icono.png" alt="">Draft Helper</a></div></header>
+<main class="revisar">
+  <h1>Revisar nota</h1>
+  <p class="sub">Notas de la comunidad · moderación</p>
+  <div class="caja" id="caja" aria-live="polite"><p class="aviso">Cargando…</p></div>
+  <p class="pie">Este enlace sirve solo para esta nota. También puedes moderar en la app: Notas → Por revisar.</p>
+</main>
+<script>
+(()=>{
+const caja=document.getElementById('caja');
+const q=new URLSearchParams(location.search),N=Number(q.get('n')),T=String(q.get('t')||'').trim().toLowerCase();
+const ROL={top:'Top',jungle:'Jungla',mid:'Mid',adc:'ADC',support:'Support'};
+const EST={pendiente:'Por revisar',oculta:'Oculta por reportes',aprobada:'Aprobada',rechazada:'Rechazada'};
+const MAL={enlace_invalido:'Este enlace ya no sirve: la nota cambió (el autor la editó o la borró) o el enlace está incompleto. Usa el aviso más reciente de Discord.',
+  ya_revisada:'Esta nota ya se revisó.',no_existe:'La nota ya no existe.',es_moderador:'No se puede bloquear a un moderador.'};
+let CFG=null,NOTA=null,MODO='',ENVIANDO=false,RES='',ERR='',BLOQ=false;
+// elementos con texto seguro (el texto de la nota nunca se interpreta como HTML)
+const el=(tag,props,...hijos)=>{const e=document.createElement(tag);
+  Object.entries(props||{}).forEach(([k,v])=>{if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v!=null&&v!==false)e.setAttribute(k,v)});
+  hijos.flat().forEach(h=>{if(h!=null&&h!==false)e.append(h.nodeType?h:document.createTextNode(String(h)))});return e};
+const datosCamp=k=>CFG&&CFG.campeones&&CFG.campeones[k]||null;
+const nombre=k=>k==='*'?null:(datosCamp(k)?datosCamp(k)[0]:k.charAt(0).toUpperCase()+k.slice(1));
+const retrato=k=>{const c=datosCamp(k);return c?el('img',{src:`https://ddragon.leagueoflegends.com/cdn/${encodeURIComponent(CFG.dd||'16.23.1')}/img/champion/${encodeURIComponent(c[1])}.png`,alt:'',width:48,height:48,referrerpolicy:'no-referrer'}):null};
+async function rpc(fn,args){
+  const h={apikey:CFG.clave,'Content-Type':'application/json'};
+  if(/^eyJ/.test(CFG.clave))h.Authorization='Bearer '+CFG.clave;   // claves "anon" antiguas (JWT)
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+  try{
+    const r=await fetch(CFG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args),signal:ctl.signal,cache:'no-store'});
+    const txt=await r.text();let js=null;try{js=txt?JSON.parse(txt):null}catch(_){}
+    if(!r.ok)throw new Error(String((js&&(js.message||js.msg))||'HTTP '+r.status));
+    return js;
+  }finally{clearTimeout(t)}
+}
+const textoError=e=>{const m=String(e&&e.message||''),k=Object.keys(MAL).find(x=>m.includes(x));
+  return k?MAL[k]:e&&e.name==='AbortError'?'Sin respuesta. ¿Hay internet?':'No se pudo ('+m.slice(0,80)+').'};
+function pintar(){
+  caja.replaceChildren();
+  if(!NOTA){caja.append(el('p',{class:'aviso'},ERR||'Cargando…'));return}
+  const m=nombre(NOTA.campeon),r=nombre(NOTA.rival),est=NOTA.estado,abierta=est==='pendiente'||est==='oculta';
+  caja.append(el('div',{class:'matchup'},retrato(NOTA.campeon),r?el('span',{class:'vs'},'vs'):null,r?retrato(NOTA.rival):null,
+    el('div',null,el('b',null,m+(r?' vs '+r:' · general')),el('small',null,`${ROL[NOTA.rol]||NOTA.rol} · ${NOTA.apodo} · nota #${NOTA.id}`))));
+  caja.append(el('p',{class:'texto'},NOTA.texto));
+  caja.append(el('span',{class:'chip'+(est==='aprobada'?' ok':abierta&&est!=='oculta'?'':' riv')},EST[est]||est,est==='oculta'&&NOTA.reportes?` · ⚑ ${NOTA.reportes}`:'',
+    est==='rechazada'&&NOTA.motivo?` · ${NOTA.motivo}`:''));
+  if(RES)caja.append(el('p',{class:'resultado'},RES));
+  if(ERR)caja.append(el('p',{class:'resultado mal'},ERR));
+  if(!abierta){if(!RES&&!ERR)caja.append(el('p',{class:'aviso',style:'margin-top:14px'},'Ya está revisada: no hay nada que hacer.'));return}
+  const acc=el('div',{class:'acciones'});
+  if(MODO==='rechazar'){
+    const ta=el('textarea',{id:'motivo',maxlength:200,placeholder:'Motivo (opcional; lo ve el autor)','aria-label':'Motivo del rechazo'});
+    acc.append(ta,el('button',{type:'button',class:'no',onclick:()=>moderar('rechazada',ta.value),disabled:ENVIANDO},'Rechazar'),
+      el('button',{type:'button',class:'bloq',onclick:()=>{MODO='';pintar()},disabled:ENVIANDO},'Volver'));
+  }else{
+    acc.append(el('button',{type:'button',class:'si',onclick:()=>moderar('aprobada'),disabled:ENVIANDO},'✓ Aprobar'),
+      el('button',{type:'button',class:'no',onclick:()=>{MODO='rechazar';BLOQ=false;pintar();const t=document.getElementById('motivo');if(t)t.focus()},disabled:ENVIANDO},'✗ Rechazar'),
+      el('button',{type:'button',class:'bloq'+(BLOQ?' confirmar':''),onclick:()=>{if(BLOQ)moderar('bloquear');else{BLOQ=true;pintar()}},disabled:ENVIANDO},
+        BLOQ?'¿Bloquear al autor? Se rechazan todas sus notas. Sí, bloquear':'Bloquear al autor (spam)'));
+  }
+  caja.append(acc);
+}
+async function moderar(accion,motivo){
+  if(ENVIANDO)return;
+  ENVIANDO=true;ERR='';pintar();
+  try{
+    const r=await rpc('moderar_por_enlace',{p_nota:N,p_token:T,p_accion:accion,p_motivo:String(motivo||'').trim().slice(0,200)||null});
+    NOTA.estado=r&&r.estado||NOTA.estado;MODO='';BLOQ=false;
+    if(accion==='rechazada')NOTA.motivo=String(motivo||'').trim().slice(0,200);
+    RES=r&&r.bloqueado?`Autor bloqueado: se rechazaron ${r.rechazadas} nota${r.rechazadas===1?'':'s'}.`
+      :accion==='aprobada'?'✓ Aprobada: ya la ve la comunidad.':'Rechazada. El autor ve el motivo, si escribiste uno.';
+  }catch(e){ERR=textoError(e);if(/ya_revisada/.test(String(e&&e.message)))await cargar(false)}
+  ENVIANDO=false;pintar();
+}
+async function cargar(dibujar=true){
+  try{NOTA=await rpc('nota_por_enlace',{p_nota:N,p_token:T})}catch(e){NOTA=null;ERR=textoError(e)}
+  if(dibujar)pintar();
+}
+async function iniciar(){
+  if(!(N>0)||!/^[0-9a-f]{32}$/.test(T)){ERR=MAL.enlace_invalido;return pintar()}
+  try{const r=await fetch('datos/comunidad.json',{cache:'no-store'});if(!r.ok)throw new Error();CFG=await r.json();if(!CFG||!CFG.url||!CFG.clave)throw new Error()}
+  catch(_){ERR='No se pudo leer la configuración de la comunidad. Prueba de nuevo en un rato.';return pintar()}
+  cargar();
+}
+iniciar();
+})();
+</script>
+</body>
+</html>
