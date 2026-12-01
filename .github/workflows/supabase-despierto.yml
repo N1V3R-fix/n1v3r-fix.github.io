@@ -1,0 +1,30 @@
+# Notas de la comunidad: el plan gratis de Supabase pausa el proyecto si pasa 7 días sin uso.
+# Cada 3 días esto lee una nota aprobada, lo mismo que hace la app, para que no se pause. La dirección y la clave
+# pública salen de las estadísticas publicadas en este mismo sitio (datos/estadisticas.json → comunidad): aquí no
+# se guarda ninguna clave. Para apagarlo, borra este archivo de sitio/.github/workflows/ y vuelve a publicar.
+name: Mantener despierto Supabase
+
+on:
+  schedule:
+    - cron: "17 12 */3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  despertar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Leer una nota aprobada (como la app)
+        run: |
+          set -eu
+          curl -fsS --retry 3 --retry-delay 10 -o datos.json https://n1v3r-fix.github.io/datos/estadisticas.json
+          url=$(jq -r '.comunidad.url // empty' datos.json)
+          clave=$(jq -r '.comunidad.clave // empty' datos.json)
+          if [ -z "$url" ] || [ -z "$clave" ]; then
+            echo "Las estadísticas publicadas no traen 'comunidad': nada que mantener despierto."
+            exit 0
+          fi
+          curl -fsS --retry 3 --retry-delay 20 -o /dev/null -w "Supabase respondió %{http_code}\n" \
+            -H "apikey: $clave" "$url/rest/v1/notas?select=id&limit=1"
