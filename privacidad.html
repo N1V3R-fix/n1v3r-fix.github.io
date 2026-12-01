@@ -21,69 +21,99 @@
 <main class="documento">
 <div lang="es">
   <h1>Política de privacidad</h1>
-  <p class="fecha">Última actualización: 22 de noviembre de 2026</p>
-  <p>Draft Helper es un asistente gratuito para la selección de campeones de League of Legends. Esta política explica qué datos usa, para qué y dónde quedan. En resumen: lo que la app lee de tu cliente se queda en tu PC.</p>
+  <p class="fecha">Última actualización: 1 de diciembre de 2026</p>
+  <p>Draft Helper es un asistente gratuito para la selección de campeones de League of Legends. Esta política explica qué datos usa, para qué y dónde quedan. En resumen: lo que la app lee de tu cliente se queda en tu PC, y solo sale de tu PC lo que tú decides compartir con la comunidad.</p>
 
   <h2>1. Lo que la app lee en tu PC</h2>
   <p>Mientras está abierta, la app se conecta a la API local del cliente de League of Legends (solo dentro de tu computador, en 127.0.0.1) y lee:</p>
   <ul>
     <li>La fase del cliente (sala, búsqueda, selección, partida).</li>
     <li>Durante la selección: los campeones elegidos y baneados, tu rol, el turno, y el aspecto que elegiste.</li>
-    <li>Tu maestría de campeones y tus partidas recientes, para marcar los campeones de tu pool.</li>
+    <li>Tu maestría de campeones y tus partidas recientes (con qué campeón y en qué rol jugaste), para marcar los campeones de tu pool.</li>
   </ul>
-  <p>Todo se procesa en tu PC. No se envía a nuestros servidores ni a terceros, y no se guarda en ningún archivo. La app no lee nombres ni identificadores de otros jugadores.</p>
+  <p>Durante la partida, si tienes encendido el overlay, la app solo revisa si la ventana del juego está abierta y al frente, y si estás apretando la combinación de teclas del atajo que elegiste. No lee nada del juego.</p>
+  <p>Todo se procesa en tu PC. No se envía a nuestros servidores ni a terceros. La app no lee nombres ni identificadores de otros jugadores.</p>
 
   <h2>2. Lo que se guarda en tu PC</h2>
-  <p>Tus preferencias (colores, fondo, tamaño y opciones de la ventana) y, si eliges una, la imagen de fondo que subas. Quedan solo en tu computador y se borran al desinstalar la app o al usar «Restablecer».</p>
+  <p>Tus preferencias (colores, fondo, tamaño y opciones de la ventana), la imagen de fondo que subas, tu última selección (por 3 horas) y tus notas de matchups. Quedan solo en tu computador, salvo las notas que compartas (punto 3).</p>
 
-  <h2>3. Conexiones a internet</h2>
+  <h2>3. Notas de la comunidad (opcional)</h2>
+  <p>Puedes compartir tus notas de matchups con otros jugadores. Solo si tocas «Compartir» (o «Reportar»), la app crea una sesión anónima: un identificador aleatorio, sin correo, contraseña ni datos de tu cuenta de Riot. Ese identificador queda en tu PC y te permite editar o borrar lo que compartiste.</p>
   <ul>
-    <li>La app descarga las estadísticas públicas de Draft Helper desde nuestro sitio.</li>
-    <li>Las imágenes de campeones, objetos y runas se descargan del servicio público de Riot Games (Data Dragon).</li>
+    <li><b>Qué se envía:</b> el texto de la nota, el matchup (rol, tu campeón y el rival), el apodo que elijas y ese identificador anónimo.</li>
+    <li><b>Dónde se guarda:</b> en una base de datos de Supabase (supabase.com), el proveedor que aloja las notas.</li>
+    <li><b>Quién lo ve:</b> un moderador revisa cada nota antes de publicarla. Si se aprueba, cualquier persona que use Draft Helper ve el texto, el apodo y la fecha. El identificador anónimo nunca se muestra.</li>
+    <li><b>Reportes:</b> si reportas una nota, se guarda el reporte con tu identificador anónimo, para que nadie reporte la misma nota dos veces.</li>
+    <li><b>Borrar:</b> puedes dejar de compartir una nota, o todas, desde la app, y se borran de la base de datos. Si pierdes el acceso (por ejemplo, al reinstalar Windows), escríbenos y la borramos.</li>
+    <li><b>Tu IP:</b> como en cualquier conexión, Supabase recibe tu dirección IP y la usa por seguridad (límites de uso y registros técnicos).</li>
   </ul>
-  <p>Como cualquier visita a un sitio web, esos servidores reciben tu dirección IP. No enviamos ningún otro dato tuyo.</p>
+  <p>No escribas datos personales en las notas. Leer las notas de la comunidad no crea ninguna sesión ni envía nada tuyo.</p>
 
-  <h2>4. Cómo se hacen las estadísticas</h2>
-  <p>Las estadísticas salen de partidas clasificatorias públicas obtenidas con la API oficial de Riot Games: campeones, roles, objetos, runas, hechizos, daño y resultado. No guardamos nombres, Riot ID ni identificadores de jugadores; los identificadores temporales que se usan para pedir las partidas se borran después de usarlos. Solo publicamos resultados agregados (por ejemplo, el porcentaje de victorias de un campeón).</p>
+  <h2>4. Conexiones a internet</h2>
+  <ul>
+    <li>La app descarga las estadísticas públicas de Draft Helper desde nuestro sitio y las actualizaciones de la app desde GitHub.</li>
+    <li>Las imágenes de campeones, objetos y runas se descargan del servicio público de Riot Games (Data Dragon).</li>
+    <li>Las notas de la comunidad se leen desde Supabase (punto 3).</li>
+  </ul>
+  <p>Como cualquier visita a un sitio web, esos servidores reciben tu dirección IP. No enviamos ningún otro dato tuyo, salvo lo que compartas con la comunidad.</p>
 
-  <h2>5. Lo que no hacemos</h2>
-  <p>No hay cuentas, publicidad, cookies de seguimiento ni analítica. No vendemos ni compartimos datos.</p>
+  <h2>5. Cómo se hacen las estadísticas</h2>
+  <p>Las estadísticas salen de partidas clasificatorias públicas obtenidas con la API oficial de Riot Games: campeones, roles, objetos, runas, hechizos, daño y resultado. No guardamos nombres ni Riot ID. Para no revisar dos veces al mismo jugador guardamos solo una huella (hash) de su identificador, que no permite saber quién es. Para las builds de OTPs (jugadores de élite que juegan casi solo un campeón) guardamos además su campeón principal y sus puntos de maestría, sin nombres. Solo publicamos resultados agregados (por ejemplo, el porcentaje de victorias de un campeón).</p>
+  <p>Las partidas de torneos profesionales vienen de Leaguepedia (licencia CC BY-SA 3.0) e incluyen el nombre público de los jugadores profesionales.</p>
 
-  <h2>6. Cambios y contacto</h2>
+  <h2>6. Lo que no hacemos</h2>
+  <p>No hay publicidad, cookies de seguimiento ni analítica. No necesitas crear una cuenta. No vendemos datos.</p>
+
+  <h2>7. Cambios y contacto</h2>
   <p>Si esta política cambia, la fecha de arriba se actualiza. Para cualquier consulta: <a href="mailto:Niver1103@gmail.com">Niver1103@gmail.com</a>.</p>
 </div>
 
 <div lang="en">
   <h1>Privacy policy</h1>
-  <p class="fecha">Last updated: November 22, 2026</p>
-  <p>Draft Helper is a free champion select assistant for League of Legends. This policy explains what data it uses, why, and where it stays. In short: what the app reads from your client stays on your PC.</p>
+  <p class="fecha">Last updated: December 1, 2026</p>
+  <p>Draft Helper is a free champion select assistant for League of Legends. This policy explains what data it uses, why, and where it stays. In short: what the app reads from your client stays on your PC, and only what you choose to share with the community leaves it.</p>
 
   <h2>1. What the app reads on your PC</h2>
   <p>While it is open, the app connects to the local League of Legends client API (only inside your computer, on 127.0.0.1) and reads:</p>
   <ul>
     <li>The client phase (lobby, matchmaking, champion select, in game).</li>
     <li>During champion select: picked and banned champions, your role, whose turn it is, and the skin you selected.</li>
-    <li>Your champion mastery and recent matches, to highlight the champions in your pool.</li>
+    <li>Your champion mastery and recent matches (which champion and role you played), to highlight the champions in your pool.</li>
   </ul>
-  <p>Everything is processed on your PC. It is not sent to our servers or to third parties, and it is not saved to any file. The app does not read names or identifiers of other players.</p>
+  <p>During a game, if the overlay is on, the app only checks whether the game window is open and in front, and whether you are pressing the shortcut keys you chose. It does not read anything from the game.</p>
+  <p>Everything is processed on your PC. It is not sent to our servers or to third parties. The app does not read names or identifiers of other players.</p>
 
   <h2>2. What is stored on your PC</h2>
-  <p>Your preferences (colors, background, size and window options) and, if you choose one, the background image you upload. They stay on your computer only and are deleted when you uninstall the app or use “Reset”.</p>
+  <p>Your preferences (colors, background, size and window options), the background image you upload, your last champion select (for 3 hours) and your matchup notes. They stay on your computer only, except the notes you share (section 3).</p>
 
-  <h2>3. Internet connections</h2>
+  <h2>3. Community notes (optional)</h2>
+  <p>You can share your matchup notes with other players. Only if you tap “Share” (or “Report”), the app creates an anonymous session: a random identifier, with no email, password or Riot account data. That identifier stays on your PC and lets you edit or delete what you shared.</p>
   <ul>
-    <li>The app downloads Draft Helper's public statistics from our website.</li>
-    <li>Champion, item and rune images are downloaded from Riot Games' public service (Data Dragon).</li>
+    <li><b>What is sent:</b> the note text, the matchup (role, your champion and the opponent), the nickname you choose and that anonymous identifier.</li>
+    <li><b>Where it is stored:</b> in a Supabase database (supabase.com), the provider that hosts the notes.</li>
+    <li><b>Who sees it:</b> a moderator reviews every note before it is published. If approved, anyone using Draft Helper sees the text, the nickname and the date. The anonymous identifier is never shown.</li>
+    <li><b>Reports:</b> if you report a note, the report is stored with your anonymous identifier, so nobody can report the same note twice.</li>
+    <li><b>Deleting:</b> you can stop sharing one note, or all of them, from the app, and they are deleted from the database. If you lose access (for example, after reinstalling Windows), write to us and we will delete it.</li>
+    <li><b>Your IP:</b> as with any connection, Supabase receives your IP address and uses it for security (rate limits and technical logs).</li>
   </ul>
-  <p>As with any website visit, those servers receive your IP address. We do not send any other data about you.</p>
+  <p>Do not write personal data in notes. Reading community notes does not create a session or send anything about you.</p>
 
-  <h2>4. How the statistics are made</h2>
-  <p>The statistics come from public ranked matches retrieved through the official Riot Games API: champions, roles, items, runes, summoner spells, damage and result. We do not store names, Riot IDs or player identifiers; the temporary identifiers used to request matches are deleted after use. We only publish aggregated results (for example, a champion's win rate).</p>
+  <h2>4. Internet connections</h2>
+  <ul>
+    <li>The app downloads Draft Helper's public statistics from our website and app updates from GitHub.</li>
+    <li>Champion, item and rune images are downloaded from Riot Games' public service (Data Dragon).</li>
+    <li>Community notes are read from Supabase (section 3).</li>
+  </ul>
+  <p>As with any website visit, those servers receive your IP address. We do not send any other data about you, except what you share with the community.</p>
 
-  <h2>5. What we don't do</h2>
-  <p>There are no accounts, ads, tracking cookies or analytics. We do not sell or share data.</p>
+  <h2>5. How the statistics are made</h2>
+  <p>The statistics come from public ranked matches retrieved through the official Riot Games API: champions, roles, items, runes, summoner spells, damage and result. We do not store names or Riot IDs. To avoid reviewing the same player twice we keep only a fingerprint (hash) of their identifier, which does not reveal who they are. For OTP builds (elite players who play almost only one champion) we also keep their main champion and mastery points, without names. We only publish aggregated results (for example, a champion's win rate).</p>
+  <p>Professional tournament games come from Leaguepedia (CC BY-SA 3.0 license) and include the public names of professional players.</p>
 
-  <h2>6. Changes and contact</h2>
+  <h2>6. What we don't do</h2>
+  <p>There are no ads, tracking cookies or analytics. You don't need to create an account. We do not sell data.</p>
+
+  <h2>7. Changes and contact</h2>
   <p>If this policy changes, the date above is updated. For any question: <a href="mailto:Niver1103@gmail.com">Niver1103@gmail.com</a>.</p>
 </div>
 </main>

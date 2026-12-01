@@ -47,6 +47,7 @@ section>.contenedor>p.sub{color:var(--mut);text-align:center;max-width:640px;mar
 .documento h1{font:400 40px/1.1 Marcellus,Georgia,serif;margin:0 0 6px}
 .documento .fecha{color:var(--tenue);font-size:14px;margin:0 0 30px}
 .documento h2{font:600 19px Inter,sans-serif;margin:30px 0 8px;text-align:left}
+.documento h3{font:600 16px Inter,sans-serif;margin:18px 0 6px}
 .documento p,.documento li{color:#c9d8db;font-size:15.5px}
 .documento ul{padding-left:22px}
 footer{border-top:1px solid #15303a;margin-top:30px;padding:28px 0 40px;font-size:13px;color:var(--tenue)}
