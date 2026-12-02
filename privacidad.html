@@ -21,8 +21,8 @@
 <main class="documento">
 <div lang="es">
   <h1>Política de privacidad</h1>
-  <p class="fecha">Última actualización: 1 de diciembre de 2026</p>
-  <p>Draft Helper es un asistente gratuito para la selección de campeones de League of Legends. Esta política explica qué datos usa, para qué y dónde quedan. En resumen: lo que la app lee de tu cliente se queda en tu PC, y solo sale de tu PC lo que tú decides compartir con la comunidad.</p>
+  <p class="fecha">Última actualización: 2 de diciembre de 2026</p>
+  <p>Draft Helper es un asistente gratuito para la selección de campeones de League of Legends. Esta política explica qué datos usa, para qué y dónde quedan. En resumen: lo que la app lee de tu cliente se queda en tu PC, y solo sale de tu PC lo que tú decides compartir con la comunidad o enviar en un reporte de problema.</p>
 
   <h2>1. Lo que la app lee en tu PC</h2>
   <p>Mientras está abierta, la app se conecta a la API local del cliente de League of Legends (solo dentro de tu computador, en 127.0.0.1) y lee:</p>
@@ -49,13 +49,15 @@
   </ul>
   <p>No escribas datos personales en las notas. Leer las notas de la comunidad no crea ninguna sesión ni envía nada tuyo.</p>
 
+  <h3>Reportar un problema (opcional)</h3>
+  <p>Desde Personalizar → Acerca de puedes reportar un error de la app. Solo se envía si tocas «Enviar», con la misma sesión anónima de las notas: el texto que escribas y, si dejas marcada la casilla, datos técnicos que ves antes de enviar (versión de la app, versión de Windows, si el cliente está conectado, la fase y la pantalla en que estás, y los errores recientes de la app). No incluye tu Riot ID ni nombres de jugadores. Se guarda en Supabase, solo lo ve quien desarrolla Draft Helper, se usa únicamente para arreglar errores y, si lo pides, lo borramos.</p>
   <h2>4. Conexiones a internet</h2>
   <ul>
     <li>La app descarga las estadísticas públicas de Draft Helper desde nuestro sitio y las actualizaciones de la app desde GitHub.</li>
     <li>Las imágenes de campeones, objetos y runas se descargan del servicio público de Riot Games (Data Dragon).</li>
-    <li>Las notas de la comunidad se leen desde Supabase (punto 3).</li>
+    <li>Las notas de la comunidad se leen desde Supabase, y ahí van los reportes de problemas que envíes (punto 3).</li>
   </ul>
-  <p>Como cualquier visita a un sitio web, esos servidores reciben tu dirección IP. No enviamos ningún otro dato tuyo, salvo lo que compartas con la comunidad.</p>
+  <p>Como cualquier visita a un sitio web, esos servidores reciben tu dirección IP. No enviamos ningún otro dato tuyo, salvo lo que compartas con la comunidad o envíes en un reporte.</p>
 
   <h2>5. Cómo se hacen las estadísticas</h2>
   <p>Las estadísticas salen de partidas clasificatorias públicas obtenidas con la API oficial de Riot Games: campeones, roles, objetos, runas, hechizos, daño y resultado. No guardamos nombres ni Riot ID. Para no revisar dos veces al mismo jugador guardamos solo una huella (hash) de su identificador, que no permite saber quién es. Para las builds de OTPs (jugadores de élite que juegan casi solo un campeón) guardamos además su campeón principal y sus puntos de maestría, sin nombres. Solo publicamos resultados agregados (por ejemplo, el porcentaje de victorias de un campeón).</p>
@@ -70,8 +72,8 @@
 
 <div lang="en">
   <h1>Privacy policy</h1>
-  <p class="fecha">Last updated: December 1, 2026</p>
-  <p>Draft Helper is a free champion select assistant for League of Legends. This policy explains what data it uses, why, and where it stays. In short: what the app reads from your client stays on your PC, and only what you choose to share with the community leaves it.</p>
+  <p class="fecha">Last updated: December 2, 2026</p>
+  <p>Draft Helper is a free champion select assistant for League of Legends. This policy explains what data it uses, why, and where it stays. In short: what the app reads from your client stays on your PC, and only what you choose to share with the community or send in a problem report leaves it.</p>
 
   <h2>1. What the app reads on your PC</h2>
   <p>While it is open, the app connects to the local League of Legends client API (only inside your computer, on 127.0.0.1) and reads:</p>
@@ -98,13 +100,15 @@
   </ul>
   <p>Do not write personal data in notes. Reading community notes does not create a session or send anything about you.</p>
 
+  <h3>Reporting a problem (optional)</h3>
+  <p>From Customize → About you can report a bug in the app. It is only sent if you tap “Send”, with the same anonymous session as notes: the text you write and, if you leave the box checked, technical details you can see before sending (app version, Windows version, whether the client is connected, the current phase and screen, and recent app errors). It does not include your Riot ID or player names. It is stored in Supabase, only the Draft Helper developer sees it, it is used only to fix bugs, and we delete it if you ask.</p>
   <h2>4. Internet connections</h2>
   <ul>
     <li>The app downloads Draft Helper's public statistics from our website and app updates from GitHub.</li>
     <li>Champion, item and rune images are downloaded from Riot Games' public service (Data Dragon).</li>
-    <li>Community notes are read from Supabase (section 3).</li>
+    <li>Community notes are read from Supabase, and problem reports you send go there (section 3).</li>
   </ul>
-  <p>As with any website visit, those servers receive your IP address. We do not send any other data about you, except what you share with the community.</p>
+  <p>As with any website visit, those servers receive your IP address. We do not send any other data about you, except what you share with the community or send in a report.</p>
 
   <h2>5. How the statistics are made</h2>
   <p>The statistics come from public ranked matches retrieved through the official Riot Games API: champions, roles, items, runes, summoner spells, damage and result. We do not store names or Riot IDs. To avoid reviewing the same player twice we keep only a fingerprint (hash) of their identifier, which does not reveal who they are. For OTP builds (elite players who play almost only one champion) we also keep their main champion and mastery points, without names. We only publish aggregated results (for example, a champion's win rate).</p>
