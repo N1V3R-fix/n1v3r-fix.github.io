@@ -22,7 +22,7 @@
 <div lang="es">
   <h1>Política de privacidad</h1>
   <p class="fecha">Última actualización: 2 de diciembre de 2026</p>
-  <p>Draft Helper es un asistente gratuito para la selección de campeones de League of Legends. Esta política explica qué datos usa, para qué y dónde quedan. En resumen: lo que la app lee de tu cliente se queda en tu PC, y solo sale de tu PC lo que tú decides compartir con la comunidad o enviar en un reporte de problema.</p>
+  <p>Draft Helper es un asistente gratuito para la selección de campeones de League of Legends. Esta política explica qué datos usa, para qué y dónde quedan. En resumen: lo que la app lee de tu cliente se queda en tu PC. Solo sale de tu PC lo que tú decides compartir con la comunidad o enviar en un reporte de problema, y un conteo anónimo de uso que puedes apagar.</p>
 
   <h2>1. Lo que la app lee en tu PC</h2>
   <p>Mientras está abierta, la app se conecta a la API local del cliente de League of Legends (solo dentro de tu computador, en 127.0.0.1) y lee:</p>
@@ -58,15 +58,26 @@
     <li>La app descarga las estadísticas públicas de Draft Helper desde nuestro sitio y las actualizaciones de la app desde GitHub.</li>
     <li>Las imágenes de campeones, objetos y runas se descargan del servicio público de Riot Games (Data Dragon).</li>
     <li>Las notas de la comunidad se leen desde Supabase, y ahí van los reportes de problemas que envíes (punto 3).</li>
+    <li>La app de escritorio envía un conteo anónimo de uso (abajo).</li>
   </ul>
-  <p>Como cualquier visita a un sitio web, esos servidores reciben tu dirección IP. No enviamos ningún otro dato tuyo, salvo lo que compartas con la comunidad o envíes en un reporte.</p>
+  <p>Como cualquier visita a un sitio web, esos servidores reciben tu dirección IP. No enviamos ningún otro dato tuyo, salvo lo que compartas con la comunidad, lo que envíes en un reporte y el conteo anónimo de uso.</p>
+
+  <h3>Conteo anónimo de uso</h3>
+  <p>Para saber cuántas personas usan Draft Helper (GitHub solo cuenta descargas), la app de escritorio envía una vez al día, la primera vez que la usas ese día (al tocar la ventana o al conectarse a tu cliente), dos datos: un número al azar que la app crea en tu PC y la versión de la app. Ese número no sale de tu cuenta de Riot, de tu Riot ID ni de tu equipo, y no permite saber quién eres. No se envía nada más: ni tu nick, ni tus partidas, ni lo que haces en la app.</p>
+  <ul>
+    <li><b>Antes de enviar nada,</b> la app te lo avisa una vez y puedes elegir «No enviar».</li>
+    <li><b>Dónde se guarda:</b> en Supabase, con la fecha. Como en cualquier conexión, Supabase recibe tu IP y la usa por seguridad (punto 3); Draft Helper no la guarda junto al conteo.</li>
+    <li><b>Para qué y quién lo ve:</b> solo para contar cuántas personas usan la app cada día y con qué versión. Se miran totales, nunca números de instalación.</li>
+    <li><b>Cuánto dura:</b> cada registro se borra al año.</li>
+    <li><b>Apagarlo:</b> en Personalizar → Acerca de. Al apagarlo se borran los registros de tu número.</li>
+  </ul>
 
   <h2>5. Cómo se hacen las estadísticas</h2>
   <p>Las estadísticas salen de partidas clasificatorias públicas obtenidas con la API oficial de Riot Games: campeones, roles, objetos, runas, hechizos, daño y resultado. No guardamos nombres ni Riot ID. Para no revisar dos veces al mismo jugador guardamos solo una huella (hash) de su identificador, que no permite saber quién es. Para las builds de OTPs (jugadores de élite que juegan casi solo un campeón) guardamos además su campeón principal y sus puntos de maestría, sin nombres. Solo publicamos resultados agregados (por ejemplo, el porcentaje de victorias de un campeón).</p>
   <p>Las partidas de torneos profesionales vienen de Leaguepedia (licencia CC BY-SA 3.0) e incluyen el nombre público de los jugadores profesionales.</p>
 
   <h2>6. Lo que no hacemos</h2>
-  <p>No hay publicidad, cookies de seguimiento ni analítica. No necesitas crear una cuenta. No vendemos datos.</p>
+  <p>No hay publicidad ni cookies de seguimiento. La única medición es el conteo anónimo de uso (punto 4), que no sigue lo que haces en la app y que puedes apagar. No necesitas crear una cuenta. No vendemos datos.</p>
 
   <h2>7. Cambios y contacto</h2>
   <p>Si esta política cambia, la fecha de arriba se actualiza. Para cualquier consulta: <a href="mailto:Niver1103@gmail.com">Niver1103@gmail.com</a>.</p>
@@ -75,7 +86,7 @@
 <div lang="en">
   <h1>Privacy policy</h1>
   <p class="fecha">Last updated: December 2, 2026</p>
-  <p>Draft Helper is a free champion select assistant for League of Legends. This policy explains what data it uses, why, and where it stays. In short: what the app reads from your client stays on your PC, and only what you choose to share with the community or send in a problem report leaves it.</p>
+  <p>Draft Helper is a free champion select assistant for League of Legends. This policy explains what data it uses, why, and where it stays. In short: what the app reads from your client stays on your PC. Only what you choose to share with the community or send in a problem report leaves it, plus an anonymous usage count you can turn off.</p>
 
   <h2>1. What the app reads on your PC</h2>
   <p>While it is open, the app connects to the local League of Legends client API (only inside your computer, on 127.0.0.1) and reads:</p>
@@ -111,15 +122,26 @@
     <li>The app downloads Draft Helper's public statistics from our website and app updates from GitHub.</li>
     <li>Champion, item and rune images are downloaded from Riot Games' public service (Data Dragon).</li>
     <li>Community notes are read from Supabase, and problem reports you send go there (section 3).</li>
+    <li>The desktop app sends an anonymous usage count (below).</li>
   </ul>
-  <p>As with any website visit, those servers receive your IP address. We do not send any other data about you, except what you share with the community or send in a report.</p>
+  <p>As with any website visit, those servers receive your IP address. We do not send any other data about you, except what you share with the community, what you send in a report and the anonymous usage count.</p>
+
+  <h3>Anonymous usage count</h3>
+  <p>To know how many people use Draft Helper (GitHub only counts downloads), the desktop app sends, once a day, the first time you use it that day (when you tap the window or when it connects to your client), two things: a random number the app creates on your PC, and the app version. That number does not come from your Riot account, your Riot ID or your computer, and it does not reveal who you are. Nothing else is sent: not your name, your matches, or what you do in the app.</p>
+  <ul>
+    <li><b>Before anything is sent,</b> the app tells you once and you can choose “No enviar” (don't send).</li>
+    <li><b>Where it is stored:</b> in Supabase, with the date. As with any connection, Supabase receives your IP address and uses it for security (section 3); Draft Helper does not store it with the count.</li>
+    <li><b>Why and who sees it:</b> only to count how many people use the app each day and with which version. Only totals are looked at, never installation numbers.</li>
+    <li><b>How long:</b> each record is deleted after one year.</li>
+    <li><b>Turning it off:</b> in Customize → About. Turning it off deletes the records of your number.</li>
+  </ul>
 
   <h2>5. How the statistics are made</h2>
   <p>The statistics come from public ranked matches retrieved through the official Riot Games API: champions, roles, items, runes, summoner spells, damage and result. We do not store names or Riot IDs. To avoid reviewing the same player twice we keep only a fingerprint (hash) of their identifier, which does not reveal who they are. For OTP builds (elite players who play almost only one champion) we also keep their main champion and mastery points, without names. We only publish aggregated results (for example, a champion's win rate).</p>
   <p>Professional tournament games come from Leaguepedia (CC BY-SA 3.0 license) and include the public names of professional players.</p>
 
   <h2>6. What we don't do</h2>
-  <p>There are no ads, tracking cookies or analytics. You don't need to create an account. We do not sell data.</p>
+  <p>There are no ads or tracking cookies. The only measurement is the anonymous usage count (section 4), which does not follow what you do in the app and which you can turn off. You don't need to create an account. We do not sell data.</p>
 
   <h2>7. Changes and contact</h2>
   <p>If this policy changes, the date above is updated. For any question: <a href="mailto:Niver1103@gmail.com">Niver1103@gmail.com</a>.</p>
