@@ -6,6 +6,16 @@
 <title>LockIn · Asistente de selección de campeones para League of Legends</title>
 <meta name="description" content="Asistente gratuito para la selección de campeones de League of Legends: bans, picks, composición y builds ajustadas al rival, con estadísticas de partidas reales.">
 <link rel="icon" href="img/favicon.png">
+<!-- Vista previa al pegar el enlace en Discord, WhatsApp u otras redes -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LockIn">
+<meta property="og:url" content="https://n1v3r-fix.github.io/">
+<meta property="og:title" content="LockIn · Asistente de selección de campeones">
+<meta property="og:description" content="Bans, picks, composición y builds ajustadas al rival, con estadísticas de partidas reales. Gratis para Windows.">
+<meta property="og:image" content="https://n1v3r-fix.github.io/img/icono.png">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#c8aa6e">
 <link rel="stylesheet" href="estilo.css">
 <script src="idioma.js"></script>
 </head>
@@ -25,14 +35,21 @@
 <div class="contenedor heroe">
   <div>
     <h1><span lang="es">Tu draft, claro de un vistazo</span><span lang="en">Your draft, clear at a glance</span></h1>
-    <p lang="es">Asistente gratuito para la selección de campeones de League of Legends. Recomienda bans y picks para tu rol, compara las dos composiciones, te dice si ganas o pierdes la línea y te muestra runas, objetos iniciales y builds ajustadas al rival, con estadísticas de 240.000 partidas reales de Esmeralda o más.</p>
-    <p lang="en">A free champion select assistant for League of Legends. It recommends bans and picks for your role, compares both team compositions, tells you whether you win or lose your lane and shows runes, starting items and builds adjusted to the enemy team, using statistics from 240,000 real Emerald+ ranked games.</p>
+    <p lang="es">Asistente gratuito para la selección de campeones de League of Legends. Recomienda bans y picks para tu rol, compara las dos composiciones, te dice si ganas o pierdes la línea y te muestra runas, objetos iniciales y builds ajustadas al rival, con estadísticas de <span data-partidas="es">240.000</span> partidas reales de Esmeralda o más.</p>
+    <p lang="en">A free champion select assistant for League of Legends. It recommends bans and picks for your role, compares both team compositions, tells you whether you win or lose your lane and shows runes, starting items and builds adjusted to the enemy team, using statistics from <span data-partidas="en">240,000</span> real Emerald+ ranked games.</p>
     <div class="botones">
       <a class="boton principal" href="https://github.com/N1V3R-fix/n1v3r-fix.github.io/releases/latest/download/LockIn-Instalador.exe"><span lang="es">Descargar para Windows</span><span lang="en">Download for Windows</span></a>
       <a class="boton secundario" href="#funciones"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></a>
     </div>
     <p class="nota"><span lang="es">Gratis · Windows 10 y 11 · Sin cuenta ni clave de Riot</span><span lang="en">Free · Windows 10 and 11 · No account or Riot key needed</span><br>
-    <span lang="es">Versión de prueba: Windows puede mostrar una advertencia porque la app todavía no tiene firma digital.</span><span lang="en">Test version: Windows may show a warning because the app is not digitally signed yet.</span></p>
+    <span lang="es">Versión de prueba: Windows puede mostrar una advertencia porque la app todavía no tiene firma digital.</span><span lang="en">Test version: Windows may show a warning because the app is not digitally signed yet.</span>
+    <span class="estado-datos" hidden><br><span lang="es">Estadísticas del parche <b data-parche></b>, actualizadas el <span data-fecha="es"></span>.</span><span lang="en">Patch <b data-parche></b> statistics, updated <span data-fecha="en"></span>.</span></span></p>
+    <details class="ayuda-windows">
+      <summary><span lang="es">¿Windows dice “Windows protegió su PC”?</span><span lang="en">Does Windows say “Windows protected your PC”?</span></summary>
+      <ol lang="es"><li>Toca <b>Más información</b>.</li><li>Toca <b>Ejecutar de todas formas</b>.</li></ol>
+      <ol lang="en"><li>Click <b>More info</b>.</li><li>Click <b>Run anyway</b>.</li></ol>
+      <p><span lang="es">Sale porque la app todavía no tiene firma digital, que es pagada. Solo lee el cliente de LoL y no toca el juego.</span><span lang="en">It appears because the app is not digitally signed yet (signing costs money). It only reads the LoL client and never touches the game.</span></p>
+    </details>
   </div>
   <div class="capturas">
     <img src="img/captura-draft.png" alt="LockIn: pestaña Draft" width="1200" height="2150">
@@ -95,5 +112,21 @@
   <p>LockIn isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
   <p><span lang="es">Datos de partidas profesionales: <a href="https://lol.fandom.com">Leaguepedia</a>, con licencia <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</span><span lang="en">Pro match data: <a href="https://lol.fandom.com">Leaguepedia</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</span></p>
 </div></footer>
+<script>
+// Partidas, parche y fecha desde datos/version.json (pesa 71 bytes): la portada queda al día sola en cada publicación.
+// Si no se puede leer, se queda el texto escrito arriba.
+fetch('datos/version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{
+  if(!v)return;
+  const n=+v.partidas;
+  if(n>0)document.querySelectorAll('[data-partidas]').forEach(e=>{e.textContent=n.toLocaleString(e.dataset.partidas==='es'?'es-CL':'en-US')});
+  const f=/^(\d{4})-(\d{2})-(\d{2})/.exec(v.generado||'');
+  if(v.parche&&f){
+    const d=new Date(+f[1],+f[2]-1,+f[3]);
+    document.querySelectorAll('[data-parche]').forEach(e=>{e.textContent=v.parche});
+    document.querySelectorAll('[data-fecha]').forEach(e=>{e.textContent=d.toLocaleDateString(e.dataset.fecha==='es'?'es-CL':'en-US',{day:'numeric',month:'long'})});
+    document.querySelector('.estado-datos').hidden=false;
+  }
+}).catch(()=>{});
+</script>
 </body>
 </html>

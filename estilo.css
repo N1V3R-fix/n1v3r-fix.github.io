@@ -34,7 +34,7 @@ nav a:hover,nav a.on{color:var(--ink)}
 .boton.principal{background:var(--acc);color:#04211d}
 .boton.secundario{border:1px solid var(--line);color:var(--ink);background:var(--pan)}
 .boton.secundario:hover{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
-.nota{font-size:14px;color:var(--tenue);margin-top:12px}
+.heroe p.nota{font-size:14px;color:var(--tenue);margin:12px 0 0}
 .capturas{display:flex;justify-content:center;gap:16px}
 .capturas img{width:100%;max-width:380px;height:auto;border-radius:12px;border:1px solid #2b4a52;box-shadow:0 30px 80px -28px #000,0 0 0 1px #000}
 section{padding:46px 0}
@@ -62,6 +62,11 @@ footer{border-top:1px solid #15303a;margin-top:30px;padding:28px 0 40px;font-siz
 footer .contenedor{display:flex;flex-direction:column;gap:10px}
 footer .enlaces{display:flex;gap:18px;flex-wrap:wrap}
 footer .enlaces a{color:var(--mut)}
+/* ayuda para el aviso de Windows (SmartScreen) bajo el botón de descarga */
+.ayuda-windows{font-size:14px;color:var(--mut);margin-top:10px;max-width:540px}
+.ayuda-windows summary{cursor:pointer;color:var(--acc)}
+.ayuda-windows ol{margin:8px 0 6px;padding-left:22px}
+.ayuda-windows p{font-size:14px;margin:0}
 @media (max-width:820px){
   .heroe{grid-template-columns:1fr;padding-top:40px}
   .heroe h1{font-size:36px}
