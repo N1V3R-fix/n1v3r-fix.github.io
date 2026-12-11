@@ -1,8 +1,8 @@
 # Para la sesión de Claude Code del PC (C:\DRAFTLAB)
 
 Resumen preparado el 11-12-2026 en una sesión en la nube (solo ve el repositorio del sitio, no `draftlab`).
-Pégalo en la sesión del PC o pídele que lea este archivo desde la rama `claude/hopeful-clarke-tuqlj2`
-del repositorio `N1V3R-fix/n1v3r-fix.github.io`. Nada de esto está publicado todavía.
+Pégalo en la sesión del PC. Nada de esto está publicado: la sesión en la nube no pudo subir su rama a GitHub
+(no tiene permiso), así que los cambios del punto 2 hay que hacerlos de nuevo en `sitio/` a partir de esta descripción.
 
 ## 1. Urgente: la captura del sitio está desactualizada
 
@@ -12,11 +12,9 @@ del repositorio `N1V3R-fix/n1v3r-fix.github.io`. Nada de esto está publicado to
 - `captura-equipos.png` y `captura-build.png` son aún más antiguas (diseño "Draft Lab", 480 × 860) y no se usan
   en ninguna página: sacarlas de nuevo si se quiere una galería (Draft · Equipos · Build · Rival) o borrarlas.
 
-## 2. Cambios del sitio ya hechos y probados (rama `claude/hopeful-clarke-tuqlj2`)
+## 2. Cambios del sitio probados en la nube (hacerlos en `sitio/index.html` y `sitio/estilo.css`)
 
-Ojo: `publicar_sitio.py` borra de `publicacion/` lo que no esté en `sitio/`. Estos cambios hay que **copiarlos a
-`sitio/index.html` y `sitio/estilo.css`** antes de la próxima publicación, o se pierden. Ver el diff con:
-`git diff main..claude/hopeful-clarke-tuqlj2 -- index.html estilo.css`
+Ojo: `publicar_sitio.py` borra de `publicacion/` lo que no esté en `sitio/`, así que van en `sitio/`.
 
 - **Vista previa al compartir el enlace** (Discord, WhatsApp): etiquetas `og:*`, `twitter:card` y `theme-color`
   en `index.html`. Usa `img/icono.png` (la tortuga). Si se quiere una imagen más grande (1200 × 630 con el logo y
